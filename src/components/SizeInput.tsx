@@ -1,6 +1,7 @@
 import Button from './Button';
 import InputField from './InputField';
-import { type Size } from '../utils/types';
+import usePreset from '../hooks/usePreset';
+import { type MazeState, type Size } from '../utils/types';
 
 const MIN_WIDTH = 1;
 const DEFAULT_WIDTH = 10;
@@ -11,6 +12,7 @@ const MAX_HEIGHT = 24;
 
 type SizeInputProps = {
   onSubmit: (size: Size) => void;
+  onPreset: (preset: MazeState) => void;
 };
 
 function validateSize(size: Size): boolean {
@@ -27,7 +29,9 @@ function validateSize(size: Size): boolean {
   return isValid;
 }
 
-function SizeInput({ onSubmit }: SizeInputProps) {
+function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
+  const { getRandomPreset } = usePreset();
+
   const handleSubmit = (formData: FormData): void => {
     const size = {
       width: formData.get('width') ? Number(formData.get('width')) : DEFAULT_WIDTH,
@@ -38,27 +42,36 @@ function SizeInput({ onSubmit }: SizeInputProps) {
     onSubmit(size);
   };
 
+  const handlePreset = (): void => {
+    const preset = getRandomPreset();
+    if (!preset) return;
+    onPreset(preset);
+  };
+
   return (
     <section id="size-input" className="max-w-md mx-auto p-5">
       <h1 className="text-(--text-primary) text-xl font-bold">Create maze</h1>
       <p className="text-(--text-secondary) text-sm mt-2">
         Choose the dimensions for your editable maze grid.
       </p>
-      <form action={handleSubmit} className="grid mt-4 gap-4">
-        <InputField
-          text="Width"
-          minValue={MIN_WIDTH}
-          maxValue={MAX_WIDTH}
-          placeholder={DEFAULT_WIDTH.toString()}
-        />
-        <InputField
-          text="Height"
-          minValue={MIN_HEIGHT}
-          maxValue={MAX_HEIGHT}
-          placeholder={DEFAULT_HEIGHT.toString()}
-        />
-        <Button text="Create maze" variant="primary" />
-      </form>
+      <div className="grid mt-4 gap-2">
+        <form action={handleSubmit} className="grid gap-4">
+          <InputField
+            text="Width"
+            minValue={MIN_WIDTH}
+            maxValue={MAX_WIDTH}
+            placeholder={DEFAULT_WIDTH.toString()}
+          />
+          <InputField
+            text="Height"
+            minValue={MIN_HEIGHT}
+            maxValue={MAX_HEIGHT}
+            placeholder={DEFAULT_HEIGHT.toString()}
+          />
+          <Button text="Create maze" variant="primary" />
+        </form>
+        <Button text="Load preset" variant="secondary" onClick={handlePreset} />
+      </div>
     </section>
   );
 }

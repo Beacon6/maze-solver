@@ -9,10 +9,16 @@ const DEFAULT_EDIT_MODE: EditMode = 'setStart';
 
 type MazeProps = {
   size: Size;
+  preset: MazeState | null;
 };
 
-function Maze({ size }: MazeProps) {
-  const createInitialMazeState = (): MazeState => ({
+function Maze({ size, preset }: MazeProps) {
+  const createInitialMazeState = (): MazeState => {
+    if (preset) return preset;
+    return createEmptyMazeState();
+  };
+
+  const createEmptyMazeState = (): MazeState => ({
     size: size,
     start: null,
     end: null,
@@ -29,7 +35,7 @@ function Maze({ size }: MazeProps) {
   };
 
   const handleClear = (): void => {
-    setMazeState(createInitialMazeState);
+    setMazeState(createEmptyMazeState);
     resetSolver();
   };
 

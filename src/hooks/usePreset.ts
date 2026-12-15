@@ -5,19 +5,19 @@ import { type MazeState } from '../utils/types';
 const PRESETS_PATH = '/presets.json';
 
 function usePreset() {
-  const [presets, setPresets] = useState<MazeState[]>();
+  const [loadedPresets, setLoadedPresets] = useState<MazeState[]>();
 
   useEffect(() => {
     fetch(PRESETS_PATH)
       .then((response) => response.json())
-      .then((data: MazeState[]) => setPresets(data))
+      .then((data: MazeState[]) => setLoadedPresets(data))
       .catch((exc) => console.error(exc));
   }, []);
 
   const getRandomPreset = (): MazeState | void => {
-    if (!presets) return;
-    const idx = Math.floor(Math.random() * presets.length);
-    return presets[idx];
+    if (!loadedPresets) return;
+    const idx = Math.floor(Math.random() * loadedPresets.length);
+    return loadedPresets[idx];
   };
 
   return { getRandomPreset };

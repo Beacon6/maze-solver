@@ -1,4 +1,4 @@
-export type ButtonVariant = 'primary' | 'danger' | 'success' | 'error';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'error';
 
 type ButtonProps = {
   text: string;
