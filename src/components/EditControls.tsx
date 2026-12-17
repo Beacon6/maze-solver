@@ -32,7 +32,7 @@ function EditControls({
   ];
 
   return (
-    <section id="controls" className="md:sticky md:top-4">
+    <section id="controls">
       <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">
         Edit mode
       </h2>

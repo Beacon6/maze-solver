@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import Board from './Board';
 import EditControls from './EditControls';
+import Stats from './Stats';
 import useSolver from '../hooks/useSolver';
 import { type EditMode, type MazeState, type Size } from '../utils/types';
 
@@ -41,14 +42,17 @@ function Maze({ size, preset }: MazeProps) {
 
   return (
     <div className="grid items-start gap-5 md:grid-cols-[18rem_minmax(0,1fr)]">
-      <EditControls
-        editMode={editMode}
-        solverStatus={solverStatus}
-        onChange={handleEditMode}
-        onSolve={solve}
-        onClear={handleClear}
-        onReset={resetSolver}
-      />
+      <div className="grid gap-5 md:sticky md:top-4">
+        <EditControls
+          editMode={editMode}
+          solverStatus={solverStatus}
+          onChange={handleEditMode}
+          onSolve={solve}
+          onClear={handleClear}
+          onReset={resetSolver}
+        />
+        <Stats steps={solverState.seen.length} pathLength={solverState.path.length} />
+      </div>
       <Board
         maze={mazeState}
         solver={solverState}
