@@ -15,13 +15,14 @@ function determineStatus(maze: MazeState, solver: SolverState): SolverStatus {
 }
 
 function useSolver(maze: MazeState) {
-  const createInitialSolverState = (): SolverState => ({ path: [], seen: [] });
+  const createInitialSolverState = (): SolverState => ({ steps: 0, path: [], seen: [] });
 
   const [solverState, setSolverState] = useState<SolverState>(createInitialSolverState);
   const [solverStatus, setSolverStatus] = useState<SolverStatus>(DEFAULT_SOLVER_STATUS);
 
   const onStep = async (solver: SolverState): Promise<void> => {
     setSolverState({
+      ...solver,
       path: [...solver.path],
       seen: [...solver.seen],
     });

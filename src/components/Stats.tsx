@@ -1,15 +1,17 @@
+import { type SolverState } from '../utils/types';
+
 type StatsProps = {
-  steps: number;
-  pathLength: number;
+  solver: SolverState;
 };
 
-function Stats({ steps, pathLength }: StatsProps) {
+function Stats({ solver }: StatsProps) {
   return (
     <section id="stats">
       <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">Stats</h2>
-      <div className="bg-white">
-        <p>Steps: {steps}</p>
-        <p>pathLength: {pathLength}</p>
+      <div className="stats-container">
+        <p>Steps taken: {solver.steps}</p>
+        <p>Cells visited: {solver.seen.length}</p>
+        <p>Path length: {solver.path.length}</p>
       </div>
     </section>
   );

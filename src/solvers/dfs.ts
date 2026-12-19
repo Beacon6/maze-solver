@@ -19,8 +19,11 @@ async function dfs(
     curr: Coordinates,
     onStep: (solver: SolverState) => Promise<void>
   ): Promise<boolean> => {
+    solver.steps += 1;
+
     if (compareCoordinates(maze.end, curr)) {
       solver.path.push(curr);
+      solver.seen.push(curr);
       await onStep(solver);
       return true;
     }

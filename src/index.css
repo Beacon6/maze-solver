@@ -243,6 +243,18 @@ input {
   }
 }
 
+.stats-container {
+  display: grid;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+
 .square {
   width: 1.5rem;
   height: 1.5rem;

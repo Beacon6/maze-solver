@@ -51,7 +51,7 @@ function Maze({ size, preset }: MazeProps) {
           onClear={handleClear}
           onReset={resetSolver}
         />
-        <Stats steps={solverState.seen.length} pathLength={solverState.path.length} />
+        <Stats solver={solverState} />
       </div>
       <Board
         maze={mazeState}

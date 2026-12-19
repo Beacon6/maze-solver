@@ -20,6 +20,7 @@ type MazeState = {
 type SolverStatus = 'idle' | 'solving' | 'finishedWithSuccess' | 'finishedWithFailure';
 
 type SolverState = {
+  steps: number;
   path: Coordinates[];
   seen: Coordinates[];
 };
