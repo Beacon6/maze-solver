@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import dfs from '../solvers/dfs';
 import { compareCoordinates, sleep } from '../utils/helpers';
@@ -6,6 +6,8 @@ import { type MazeState, type SolverState, type SolverStatus } from '../utils/ty
 
 const DEFAULT_SOLVER_STATUS: SolverStatus = 'idle';
 const DELAY_BETWEEN_STEPS_MS = 25;
+
+const createInitialSolverState = (): SolverState => ({ steps: 0, path: [], seen: [] });
 
 function determineStatus(maze: MazeState, solver: SolverState): SolverStatus {
   const last_cell = solver.path.at(-1) ?? null;
@@ -15,8 +17,6 @@ function determineStatus(maze: MazeState, solver: SolverState): SolverStatus {
 }
 
 function useSolver(maze: MazeState) {
-  const createInitialSolverState = (): SolverState => ({ steps: 0, path: [], seen: [] });
-
   const [solverState, setSolverState] = useState<SolverState>(createInitialSolverState);
   const [solverStatus, setSolverStatus] = useState<SolverStatus>(DEFAULT_SOLVER_STATUS);
 
@@ -41,10 +41,10 @@ function useSolver(maze: MazeState) {
       });
   };
 
-  const resetSolver = (): void => {
+  const resetSolver = useCallback((): void => {
     setSolverState(createInitialSolverState());
     setSolverStatus('idle');
-  };
+  }, []);
 
   return { solve, resetSolver, solverState, solverStatus };
 }

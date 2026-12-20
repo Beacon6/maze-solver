@@ -2,7 +2,7 @@ import Button, { type ButtonVariant } from './Button';
 import Radio from './Radio';
 import { type EditMode, type SolverStatus } from '../utils/types';
 
-type EditControlsProps = {
+type ControlsProps = {
   editMode: EditMode;
   solverStatus: SolverStatus;
   onChange: (mode: EditMode) => void;
@@ -17,14 +17,7 @@ function determineVariant(status: SolverStatus): ButtonVariant {
   return 'primary';
 }
 
-function EditControls({
-  editMode,
-  solverStatus,
-  onChange,
-  onSolve,
-  onClear,
-  onReset,
-}: EditControlsProps) {
+function Controls({ editMode, solverStatus, onChange, onSolve, onClear, onReset }: ControlsProps) {
   const modes: { label: string; value: EditMode }[] = [
     { label: 'Start', value: 'setStart' },
     { label: 'End', value: 'setEnd' },
@@ -34,7 +27,7 @@ function EditControls({
   return (
     <section id="controls">
       <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">
-        Edit mode
+        Controls
       </h2>
       <div className="grid gap-2">
         <div className="grid grid-cols-3 gap-2">
@@ -76,4 +69,4 @@ function EditControls({
   );
 }
 
-export default EditControls;
+export default Controls;

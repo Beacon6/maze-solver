@@ -9,8 +9,8 @@ const Navbar = memo(function Navbar() {
       <a href="/" className="text-(--text-primary) text-2xl font-bold">
         {appTitle}
       </a>
-      <a href={githubUrl} className="social-button">
-        <img src="github.svg" />
+      <a href={githubUrl} className="social-button" aria-label="View source on GitHub">
+        <img src="/github.svg" alt="" />
       </a>
     </nav>
   );

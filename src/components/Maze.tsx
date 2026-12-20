@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Board from './Board';
-import EditControls from './EditControls';
+import Controls from './Controls';
 import Stats from './Stats';
 import useSolver from '../hooks/useSolver';
 import { type EditMode, type MazeState, type Size } from '../utils/types';
@@ -35,6 +35,20 @@ function Maze({ size, preset }: MazeProps) {
     setEditMode(mode);
   };
 
+  const solverStatusRef = useRef(solverStatus);
+  useEffect(() => {
+    solverStatusRef.current = solverStatus;
+  }, [solverStatus]);
+
+  const handleMazeChange = useCallback<React.Dispatch<React.SetStateAction<MazeState>>>(
+    (update) => {
+      if (solverStatusRef.current === 'solving') return;
+      setMazeState(update);
+      if (solverStatusRef.current !== 'idle') resetSolver();
+    },
+    [resetSolver]
+  );
+
   const handleClear = (): void => {
     setMazeState(createEmptyMazeState);
     resetSolver();
@@ -43,7 +57,7 @@ function Maze({ size, preset }: MazeProps) {
   return (
     <div className="grid items-start gap-5 md:grid-cols-[18rem_minmax(0,1fr)]">
       <div className="grid gap-5 md:sticky md:top-4">
-        <EditControls
+        <Controls
           editMode={editMode}
           solverStatus={solverStatus}
           onChange={handleEditMode}
@@ -57,7 +71,7 @@ function Maze({ size, preset }: MazeProps) {
         maze={mazeState}
         solver={solverState}
         editMode={editMode}
-        onMazeChange={setMazeState}
+        onMazeChange={handleMazeChange}
       />
     </div>
   );
