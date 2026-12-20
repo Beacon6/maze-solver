@@ -4,7 +4,7 @@ import { type MazeState } from '../utils/types';
 
 const PRESETS_PATH = '/presets.json';
 
-function usePreset() {
+function usePresets() {
   const [loadedPresets, setLoadedPresets] = useState<MazeState[]>();
 
   useEffect(() => {
@@ -20,7 +20,7 @@ function usePreset() {
     return loadedPresets[idx];
   };
 
-  return { getRandomPreset };
+  return { loadedPresets, getRandomPreset };
 }
 
-export default usePreset;
+export default usePresets;

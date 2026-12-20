@@ -1,6 +1,6 @@
 import Button from './Button';
 import InputField from './InputField';
-import usePreset from '../hooks/usePreset';
+import usePresets from '../hooks/usePresets';
 import { type MazeState, type Size } from '../utils/types';
 
 const MIN_WIDTH = 1;
@@ -30,7 +30,7 @@ function validateSize(size: Size): boolean {
 }
 
 function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
-  const { getRandomPreset } = usePreset();
+  const { loadedPresets, getRandomPreset } = usePresets();
 
   const handleSubmit = (formData: FormData): void => {
     const size = {
@@ -70,7 +70,12 @@ function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
           />
           <Button text="Create maze" variant="primary" />
         </form>
-        <Button text="Load preset" variant="secondary" onClick={handlePreset} />
+        <Button
+          text="Load preset"
+          variant="secondary"
+          disabled={!loadedPresets || loadedPresets.length === 0}
+          onClick={handlePreset}
+        />
       </div>
     </section>
   );
