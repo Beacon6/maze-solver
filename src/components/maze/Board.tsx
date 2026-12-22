@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 
 import Square from './Square';
-import { compareCoordinates } from '../utils/helpers';
-import { type Coordinates, type EditMode, type MazeState, type SolverState } from '../utils/types';
+import { compareCoordinates } from '../../utils';
+import { type Coordinates, type EditMode, type MazeState, type SolverState } from '../../types';
 
 type BoardProps = {
   maze: MazeState;

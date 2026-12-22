@@ -1,7 +1,7 @@
-import Button from './Button';
-import InputField from './InputField';
+import Button from './ui/Button';
+import InputField from './ui/InputField';
 import usePresets from '../hooks/usePresets';
-import { type MazeState, type Size } from '../utils/types';
+import { type MazeState, type Size } from '../types';
 
 const MIN_WIDTH = 1;
 const DEFAULT_WIDTH = 10;
@@ -10,7 +10,7 @@ const MIN_HEIGHT = 1;
 const DEFAULT_HEIGHT = 10;
 const MAX_HEIGHT = 24;
 
-type SizeInputProps = {
+type SetupScreenProps = {
   onSubmit: (size: Size) => void;
   onPreset: (preset: MazeState) => void;
 };
@@ -29,7 +29,7 @@ function validateSize(size: Size): boolean {
   return isValid;
 }
 
-function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
+function SetupScreen({ onSubmit, onPreset }: SetupScreenProps) {
   const { loadedPresets, getRandomPreset } = usePresets();
 
   const handleSubmit = (formData: FormData): void => {
@@ -49,7 +49,7 @@ function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
   };
 
   return (
-    <section id="size-input" className="max-w-md mx-auto p-5">
+    <section id="setup-screen" className="max-w-md mx-auto p-5">
       <h1 className="text-(--text-primary) text-xl font-bold">Create maze</h1>
       <p className="text-(--text-secondary) text-sm mt-2">
         Choose the dimensions for your editable maze grid.
@@ -81,4 +81,4 @@ function SizeInput({ onSubmit, onPreset }: SizeInputProps) {
   );
 }
 
-export default SizeInput;
+export default SetupScreen;

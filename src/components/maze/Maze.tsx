@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Board from './Board';
 import Controls from './Controls';
 import Stats from './Stats';
-import useSolver from '../hooks/useSolver';
-import { type EditMode, type MazeState, type Size } from '../utils/types';
+import useSolver from '../../hooks/useSolver';
+import { type EditMode, type MazeState, type Size } from '../../types';
 
 const DEFAULT_EDIT_MODE: EditMode = 'setStart';
 
@@ -14,11 +14,6 @@ type MazeProps = {
 };
 
 function Maze({ size, preset }: MazeProps) {
-  const createInitialMazeState = (): MazeState => {
-    if (preset) return preset;
-    return createEmptyMazeState();
-  };
-
   const createEmptyMazeState = (): MazeState => ({
     size: size,
     start: null,
@@ -26,14 +21,14 @@ function Maze({ size, preset }: MazeProps) {
     walls: [],
   });
 
+  const createInitialMazeState = (): MazeState => {
+    if (preset) return preset;
+    return createEmptyMazeState();
+  };
+
   const [mazeState, setMazeState] = useState<MazeState>(createInitialMazeState);
   const [editMode, setEditMode] = useState<EditMode>(DEFAULT_EDIT_MODE);
   const { solve, resetSolver, solverState, solverStatus } = useSolver(mazeState);
-
-  const handleEditMode = (mode: EditMode): void => {
-    if (editMode === mode) return;
-    setEditMode(mode);
-  };
 
   const solverStatusRef = useRef(solverStatus);
   useEffect(() => {
@@ -60,7 +55,7 @@ function Maze({ size, preset }: MazeProps) {
         <Controls
           editMode={editMode}
           solverStatus={solverStatus}
-          onChange={handleEditMode}
+          onChange={setEditMode}
           onSolve={solve}
           onClear={handleClear}
           onReset={resetSolver}

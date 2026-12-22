@@ -1,17 +1,13 @@
 import { useState } from 'react';
 
-import Maze from './components/Maze';
+import Maze from './components/maze/Maze';
 import Navbar from './components/Navbar';
-import SizeInput from './components/SizeInput';
-import { type MazeState, type Size } from './utils/types';
+import SetupScreen from './components/SetupScreen';
+import { type MazeState, type Size } from './types';
 
 function App() {
   const [size, setSize] = useState<Size>();
   const [preset, setPreset] = useState<MazeState | null>(null);
-
-  const handleSetSize = (size: Size): void => {
-    setSize(size);
-  };
 
   const handleSetPreset = (preset: MazeState): void => {
     setPreset(preset);
@@ -27,7 +23,7 @@ function App() {
         {size ? (
           <Maze size={size} preset={preset} />
         ) : (
-          <SizeInput onSubmit={handleSetSize} onPreset={handleSetPreset} />
+          <SetupScreen onSubmit={setSize} onPreset={handleSetPreset} />
         )}
       </main>
     </>

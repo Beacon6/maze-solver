@@ -1,5 +1,5 @@
-import { compareCoordinates } from '../utils/helpers';
-import { type Coordinates, type MazeState, type SolverState } from '../utils/types';
+import { compareCoordinates } from '../utils';
+import { type Coordinates, type MazeState, type SolverState } from '../types';
 
 async function dfs(
   maze: MazeState,

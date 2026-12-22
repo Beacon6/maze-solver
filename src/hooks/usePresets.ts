@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { type MazeState } from '../utils/types';
+import { type MazeState } from '../types';
 
 const PRESETS_PATH = '/presets.json';
 

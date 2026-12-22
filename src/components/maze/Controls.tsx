@@ -1,6 +1,6 @@
-import Button, { type ButtonVariant } from './Button';
-import Radio from './Radio';
-import { type EditMode, type SolverStatus } from '../utils/types';
+import Button, { type ButtonVariant } from '../ui/Button';
+import Radio from '../ui/Radio';
+import { type EditMode, type SolverStatus } from '../../types';
 
 type ControlsProps = {
   editMode: EditMode;
