@@ -13,12 +13,7 @@ async function dfs(
     [-1, 0],
   ];
 
-  const walk = async (
-    maze: MazeState,
-    solver: SolverState,
-    curr: Coordinates,
-    onStep: (solver: SolverState) => Promise<void>
-  ): Promise<boolean> => {
+  const walk = async (curr: Coordinates): Promise<boolean> => {
     solver.steps += 1;
 
     if (compareCoordinates(maze.end, curr)) {
@@ -45,7 +40,7 @@ async function dfs(
 
     for (let i = 0; i < dirs.length; i++) {
       const nextCell: Coordinates = { x: curr.x + dirs[i][0], y: curr.y + dirs[i][1] };
-      if (await walk(maze, solver, nextCell, onStep)) {
+      if (await walk(nextCell)) {
         return true;
       }
     }
@@ -58,7 +53,7 @@ async function dfs(
   if (!maze.start || !maze.end) {
     throw Error("Maze endpoints cannot be 'null'");
   }
-  await walk(maze, solver, maze.start, onStep);
+  await walk(maze.start);
 }
 
 export default dfs;

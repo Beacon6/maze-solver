@@ -14,6 +14,25 @@ type SquareProps = {
   onEdit: (coords: Coordinates) => void;
 };
 
+type CellFlags = Pick<SquareProps, 'isStart' | 'isEnd' | 'isWall' | 'isPath' | 'isSeen'>;
+
+function getVariant({ isStart, isEnd, isWall, isPath, isSeen }: CellFlags): string {
+  switch (true) {
+    case isStart:
+      return 'square--start';
+    case isEnd:
+      return 'square--end';
+    case isWall:
+      return 'square--wall';
+    case isPath:
+      return 'square--path';
+    case isSeen:
+      return 'square--seen';
+    default:
+      return '';
+  }
+}
+
 const Square = memo(function Square({
   x,
   y,
@@ -26,21 +45,12 @@ const Square = memo(function Square({
   onEdit,
 }: SquareProps) {
   const position = { x: x, y: y };
-  const variant = isStart
-    ? 'square--start'
-    : isEnd
-      ? 'square--end'
-      : isWall
-        ? 'square--wall'
-        : isPath
-          ? 'square--path'
-          : isSeen
-            ? 'square--seen'
-            : '';
+  const variant = getVariant({ isStart, isEnd, isWall, isPath, isSeen });
 
   return (
     <button
       type="button"
+      aria-label={`Cell ${x},${y}`}
       onClick={() => {
         if (editMode === 'setStart' || editMode === 'setEnd') {
           onEdit(position);

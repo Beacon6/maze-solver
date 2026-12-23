@@ -14,7 +14,7 @@ function usePresets() {
       .catch((exc) => console.error(exc));
   }, []);
 
-  const getRandomPreset = (): MazeState | void => {
+  const getRandomPreset = (): MazeState | undefined => {
     if (!loadedPresets) return;
     const idx = Math.floor(Math.random() * loadedPresets.length);
     return loadedPresets[idx];

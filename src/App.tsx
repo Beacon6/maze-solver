@@ -7,7 +7,7 @@ import { type MazeState, type Size } from './types';
 
 function App() {
   const [size, setSize] = useState<Size>();
-  const [preset, setPreset] = useState<MazeState | null>(null);
+  const [preset, setPreset] = useState<MazeState>();
 
   const handleSetPreset = (preset: MazeState): void => {
     setPreset(preset);

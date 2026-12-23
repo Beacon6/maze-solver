@@ -10,7 +10,7 @@ const DEFAULT_EDIT_MODE: EditMode = 'setStart';
 
 type MazeProps = {
   size: Size;
-  preset: MazeState | null;
+  preset: MazeState | undefined;
 };
 
 function Maze({ size, preset }: MazeProps) {
