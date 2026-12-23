@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# Maze Solver
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Build a maze, then watch it being solved step by step.
 
-Currently, two official plugins are available:
+## Usage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Choose a grid size (up to 24×24) and click **Create maze**, or click **Load preset** to open a random ready-made
+   maze.
+2. Edit the maze:
+   - **Start** / **End**: click a cell to place the start or end point.
+   - **Walls**: click a cell or drag across several to draw walls. Do the same on existing walls to remove them.
+3. Click **Solve**. The button turns green if a path was found, and red if there is no path or the start or end point is
+   missing.
 
-## React Compiler
+## Available solvers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Depth-first search (DFS)**: finds a path if one exists, but not necessarily the shortest one.
 
-## Expanding the ESLint configuration
+## Running
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The Docker image builds the app and serves it with nginx:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```sh
+docker build -t maze-solver .
+docker run --rm -p 8080:80 maze-solver
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Adding a preset
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+Add an entry to `public/presets.json`. Coordinates start at 0 in the top-left corner:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
+```json
+{
+  "size": {
+    "width": 3,
+    "height": 3
   },
-]);
+  "start": {
+    "x": 0,
+    "y": 0
+  },
+  "end": {
+    "x": 2,
+    "y": 2
+  },
+  "walls": [
+    {
+      "x": 1,
+      "y": 1
+    }
+  ]
+}
 ```
