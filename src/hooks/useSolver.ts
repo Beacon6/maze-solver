@@ -1,20 +1,13 @@
 import { useCallback, useState } from 'react';
 
 import dfs from '../solvers/dfs';
-import { compareCoordinates, sleep } from '../utils';
+import { sleep } from '../utils';
 import { type MazeState, type SolverState, type SolverStatus } from '../types';
 
 const DEFAULT_SOLVER_STATUS: SolverStatus = 'idle';
 const DELAY_BETWEEN_STEPS_MS = 25;
 
 const createInitialSolverState = (): SolverState => ({ steps: 0, path: [], seen: [] });
-
-function determineStatus(maze: MazeState, solver: SolverState): SolverStatus {
-  const lastCell = solver.path.at(-1) ?? null;
-  if (!maze.end) throw Error("Maze endpoints cannot be 'null'");
-  if (compareCoordinates(lastCell, maze.end)) return 'finishedWithSuccess';
-  return 'finishedWithFailure';
-}
 
 function useSolver(maze: MazeState) {
   const [solverState, setSolverState] = useState<SolverState>(createInitialSolverState);
@@ -34,7 +27,7 @@ function useSolver(maze: MazeState) {
     const workingSolverState = createInitialSolverState();
 
     await dfs(maze, workingSolverState, onStep)
-      .then(() => setSolverStatus(determineStatus(maze, workingSolverState)))
+      .then((found) => setSolverStatus(found ? 'finishedWithSuccess' : 'finishedWithFailure'))
       .catch((exc) => {
         setSolverStatus('finishedWithFailure');
         console.error(exc);

@@ -3,10 +3,10 @@ import InputField from './ui/InputField';
 import usePresets from '../hooks/usePresets';
 import { type MazeState, type Size } from '../types';
 
-const MIN_WIDTH = 1;
+const MIN_WIDTH = 2;
 const DEFAULT_WIDTH = 10;
 const MAX_WIDTH = 24;
-const MIN_HEIGHT = 1;
+const MIN_HEIGHT = 2;
 const DEFAULT_HEIGHT = 10;
 const MAX_HEIGHT = 24;
 
@@ -68,7 +68,7 @@ function SetupScreen({ onSubmit, onPreset }: SetupScreenProps) {
             maxValue={MAX_HEIGHT}
             placeholder={DEFAULT_HEIGHT.toString()}
           />
-          <Button text="Create maze" variant="primary" />
+          <Button text="Create maze" variant="primary" type="submit" />
         </form>
         <Button
           text="Load preset"

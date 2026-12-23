@@ -3,13 +3,14 @@ export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'er
 type ButtonProps = {
   text: string;
   variant: ButtonVariant;
+  type?: 'button' | 'submit';
   disabled?: boolean;
   onClick?: () => void;
 };
 
-function Button({ text, variant, disabled, onClick }: ButtonProps) {
+function Button({ text, variant, type = 'button', disabled, onClick }: ButtonProps) {
   return (
-    <button type="submit" className={`button-${variant}`} onClick={onClick} disabled={disabled}>
+    <button type={type} className={`button-${variant}`} onClick={onClick} disabled={disabled}>
       {text}
     </button>
   );

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 const Navbar = memo(function Navbar() {
-  const appTitle = 'MazeSolver';
+  const appTitle = 'Maze Solver';
   const githubUrl = 'https://github.com/Beacon6/maze-solver';
 
   return (

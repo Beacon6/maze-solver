@@ -5,7 +5,7 @@ async function dfs(
   maze: MazeState,
   solver: SolverState,
   onStep: (solver: SolverState) => Promise<void>
-): Promise<void> {
+): Promise<boolean> {
   const dirs = [
     [0, -1],
     [1, 0],
@@ -53,7 +53,7 @@ async function dfs(
   if (!maze.start || !maze.end) {
     throw Error("Maze endpoints cannot be 'null'");
   }
-  await walk(maze.start);
+  return walk(maze.start);
 }
 
 export default dfs;
