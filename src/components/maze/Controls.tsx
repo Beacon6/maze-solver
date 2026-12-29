@@ -26,9 +26,7 @@ function Controls({ editMode, solverStatus, onChange, onSolve, onClear, onReset 
 
   return (
     <section id="controls">
-      <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">
-        Controls
-      </h2>
+      <h2 className="heading">Controls</h2>
       <div className="grid gap-2">
         <div className="grid grid-cols-3 gap-2">
           {modes.map((m) => (

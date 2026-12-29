@@ -7,10 +7,7 @@ type InputFieldProps = {
 
 function InputField({ text, minValue, maxValue, placeholder }: InputFieldProps) {
   return (
-    <label
-      htmlFor={text.toLowerCase()}
-      className="grid gap-1.5 text-(--text-primary) text-sm font-semibold"
-    >
+    <label htmlFor={text.toLowerCase()} className="grid gap-2 text-sm">
       {text} ({minValue} - {maxValue})
       <input
         id={text.toLowerCase()}

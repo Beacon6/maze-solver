@@ -5,10 +5,10 @@ import { type MazeState, type Size } from '../types';
 
 const MIN_WIDTH = 2;
 const DEFAULT_WIDTH = 10;
-const MAX_WIDTH = 24;
+const MAX_WIDTH = 32;
 const MIN_HEIGHT = 2;
 const DEFAULT_HEIGHT = 10;
-const MAX_HEIGHT = 24;
+const MAX_HEIGHT = 32;
 
 type SetupScreenProps = {
   onSubmit: (size: Size) => void;
@@ -49,12 +49,10 @@ function SetupScreen({ onSubmit, onPreset }: SetupScreenProps) {
   };
 
   return (
-    <section id="setup-screen" className="max-w-md mx-auto p-5">
-      <h1 className="text-(--text-primary) text-xl font-bold">Create maze</h1>
-      <p className="text-(--text-secondary) text-sm mt-2">
-        Choose the dimensions for your editable maze grid.
-      </p>
-      <div className="grid mt-4 gap-2">
+    <section id="setup-screen" className="max-w-md mx-auto py-4">
+      <h1 className="heading">Create maze</h1>
+      <p className="text-sm">Choose the dimensions for your editable maze grid.</p>
+      <div className="grid gap-4 mt-4">
         <form action={handleSubmit} className="grid gap-4">
           <InputField
             text="Width"

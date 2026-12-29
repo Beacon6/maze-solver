@@ -50,8 +50,8 @@ function Maze({ size, preset }: MazeProps) {
   };
 
   return (
-    <div className="grid items-start gap-5 md:grid-cols-[18rem_minmax(0,1fr)]">
-      <div className="grid gap-5 md:sticky md:top-4">
+    <div className="grid items-start gap-4 py-4 md:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="grid gap-4 md:sticky md:top-4">
         <Controls
           editMode={editMode}
           solverStatus={solverStatus}

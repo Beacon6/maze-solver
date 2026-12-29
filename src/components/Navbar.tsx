@@ -5,12 +5,16 @@ const Navbar = memo(function Navbar() {
   const githubUrl = 'https://github.com/Beacon6/maze-solver';
 
   return (
-    <nav className="flex items-center justify-between">
-      <a href="/" className="text-(--text-primary) text-2xl font-bold">
+    <nav className="flex items-center justify-between max-w-5xl mx-auto px-5 py-4">
+      <a href="/" className="text-yellow font-bold transition-colors hover:text-white">
         {appTitle}
       </a>
-      <a href={githubUrl} className="social-button" aria-label="View source on GitHub">
-        <img src="/github.svg" alt="" />
+      <a
+        href={githubUrl}
+        className="opacity-25 transition-opacity hover:opacity-100"
+        aria-label="View source on GitHub"
+      >
+        <img src="/github.svg" alt="" className="size-6" />
       </a>
     </nav>
   );

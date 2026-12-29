@@ -10,7 +10,12 @@ type ButtonProps = {
 
 function Button({ text, variant, type = 'button', disabled, onClick }: ButtonProps) {
   return (
-    <button type={type} className={`button-${variant}`} onClick={onClick} disabled={disabled}>
+    <button
+      type={type}
+      className={`button button-${variant}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {text}
     </button>
   );

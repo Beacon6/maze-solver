@@ -5,13 +5,21 @@ type StatsProps = {
 };
 
 function Stats({ solver }: StatsProps) {
+  const stats = [
+    { label: 'Steps taken', value: solver.steps },
+    { label: 'Cells visited', value: solver.seen.length },
+    { label: 'Path length', value: solver.path.length },
+  ];
+
   return (
     <section id="stats">
-      <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">Stats</h2>
-      <div className="stats-container">
-        <p>Steps taken: {solver.steps}</p>
-        <p>Cells visited: {solver.seen.length}</p>
-        <p>Path length: {solver.path.length}</p>
+      <h2 className="heading">Stats</h2>
+      <div className="text-sm">
+        {stats.map(({ label, value }) => (
+          <p key={label} className="flex justify-between py-1">
+            {label} <span className="text-quartz">{value}</span>
+          </p>
+        ))}
       </div>
     </section>
   );

@@ -50,6 +50,7 @@ const Square = memo(function Square({
   return (
     <button
       type="button"
+      className={'square ' + variant}
       aria-label={`Cell ${x},${y}`}
       onClick={() => {
         if (editMode === 'setStart' || editMode === 'setEnd') {
@@ -66,7 +67,6 @@ const Square = memo(function Square({
           onEdit(position);
         }
       }}
-      className={'square ' + variant}
     />
   );
 });

@@ -16,10 +16,10 @@ function App() {
 
   return (
     <>
-      <header className="max-w-5xl mx-auto p-5">
+      <header className="bg-surface-dark">
         <Navbar />
       </header>
-      <main className="max-w-5xl mx-auto p-5">
+      <main className="max-w-5xl mx-auto px-5 py-4">
         {size ? (
           <Maze size={size} preset={preset} />
         ) : (

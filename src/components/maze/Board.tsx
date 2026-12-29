@@ -49,11 +49,11 @@ function Board({ maze, solver, editMode, onMazeChange }: BoardProps) {
   );
 
   return (
-    <section id="maze">
-      <h2 className="text-(--text-primary) text-sm text-center font-bold uppercase mb-3">Maze</h2>
-      <div className="grid place-items-center gap-1">
+    <section id="board" className="@container">
+      <h2 className="heading">Maze</h2>
+      <div className="board" style={{ '--cols': maze.size.width } as React.CSSProperties}>
         {Array.from({ length: maze.size.height }, (_, y) => (
-          <div key={y} className="grid grid-flow-col gap-1">
+          <div key={y}>
             {Array.from({ length: maze.size.width }, (_, x) => {
               const position = { x: x, y: y };
               const isStart = compareCoordinates(maze.start, position);

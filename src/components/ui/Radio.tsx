@@ -8,7 +8,7 @@ type RadioProps = {
 
 function Radio({ value, label, checked, disabled, onChange }: RadioProps) {
   return (
-    <label className="controls-toggle">
+    <label className="controls-radio">
       <input type="radio" checked={checked} value={value} onChange={onChange} disabled={disabled} />
       <span>{label}</span>
     </label>
