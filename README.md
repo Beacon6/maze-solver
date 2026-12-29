@@ -4,7 +4,7 @@ Build a maze, then watch it being solved step by step.
 
 ## Usage
 
-1. Choose a grid size (up to 24×24) and click **Create maze**, or click **Load preset** to open a random ready-made
+1. Choose a grid size (up to 32×32) and click **Create maze**, or click **Load preset** to open a random ready-made
    maze.
 2. Edit the maze:
    - **Start** / **End**: click a cell to place the start or end point.
@@ -51,3 +51,7 @@ Add an entry to `public/presets.json`. Coordinates start at 0 in the top-left co
   ]
 }
 ```
+
+## Credits
+
+- Color theme: [Gruber Darker](https://github.com/rexim/gruber-darker-theme)
