@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { type MazeState } from '../types';
 
-const PRESETS_PATH = '/presets.json';
+const PRESETS_PATH = `${import.meta.env.BASE_URL}presets.json`;
 
 function usePresets() {
   const [loadedPresets, setLoadedPresets] = useState<MazeState[]>();
