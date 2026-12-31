@@ -11,9 +11,10 @@ const DEFAULT_EDIT_MODE: EditMode = 'setStart';
 type MazeProps = {
   size: Size;
   preset: MazeState | undefined;
+  onNewMaze: () => void;
 };
 
-function Maze({ size, preset }: MazeProps) {
+function Maze({ size, preset, onNewMaze }: MazeProps) {
   const createEmptyMazeState = (): MazeState => ({
     size: size,
     start: null,
@@ -59,6 +60,7 @@ function Maze({ size, preset }: MazeProps) {
           onSolve={solve}
           onClear={handleClear}
           onReset={resetSolver}
+          onNewMaze={onNewMaze}
         />
         <Stats solver={solverState} />
       </div>

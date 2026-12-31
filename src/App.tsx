@@ -14,6 +14,11 @@ function App() {
     setSize(preset.size);
   };
 
+  const handleNewMaze = (): void => {
+    setSize(undefined);
+    setPreset(undefined);
+  };
+
   return (
     <>
       <header className="bg-surface-dark">
@@ -21,7 +26,7 @@ function App() {
       </header>
       <main className="max-w-5xl mx-auto px-5 py-4">
         {size ? (
-          <Maze size={size} preset={preset} />
+          <Maze size={size} preset={preset} onNewMaze={handleNewMaze} />
         ) : (
           <SetupScreen onSubmit={setSize} onPreset={handleSetPreset} />
         )}

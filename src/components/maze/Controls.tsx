@@ -9,6 +9,7 @@ type ControlsProps = {
   onSolve: () => void;
   onClear: () => void;
   onReset: () => void;
+  onNewMaze: () => void;
 };
 
 function determineVariant(status: SolverStatus): ButtonVariant {
@@ -17,7 +18,15 @@ function determineVariant(status: SolverStatus): ButtonVariant {
   return 'primary';
 }
 
-function Controls({ editMode, solverStatus, onChange, onSolve, onClear, onReset }: ControlsProps) {
+function Controls({
+  editMode,
+  solverStatus,
+  onChange,
+  onSolve,
+  onClear,
+  onReset,
+  onNewMaze,
+}: ControlsProps) {
   const modes: { label: string; value: EditMode }[] = [
     { label: 'Start', value: 'setStart' },
     { label: 'End', value: 'setEnd' },
@@ -60,6 +69,12 @@ function Controls({ editMode, solverStatus, onChange, onSolve, onClear, onReset 
             variant="danger"
             onClick={onReset}
             disabled={solverStatus === 'idle' || solverStatus === 'solving'}
+          />
+          <Button
+            text="New maze"
+            variant="secondary"
+            onClick={onNewMaze}
+            disabled={solverStatus === 'solving'}
           />
         </div>
       </div>
